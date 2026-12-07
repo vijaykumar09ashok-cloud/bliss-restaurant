@@ -1,0 +1,8 @@
+{
+  "name": "Vanaja — Modern Indian Kitchen",
+  "description": "Luxury modern Indian restaurant web application with curated menu ordering, table reservations, customer accounts, Firebase Firestore persistence, and admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

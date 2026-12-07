@@ -1,0 +1,231 @@
+{
+  "entities": {
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "A culinary dish offered on the Vanaja restaurant menu",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "category": {
+          "type": "string",
+          "enum": ["Starters", "Main Course", "Pizza", "Burger", "Drinks", "Desserts"]
+        },
+        "description": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "price": { "type": "number" },
+        "isVeg": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "available": { "type": "boolean" },
+        "spiceLevel": { "type": "string", "enum": ["Mild", "Medium", "Spiced", "None"] },
+        "imageKey": {
+          "type": "string",
+          "enum": ["hero", "starter", "biryani", "fusion", "dessert", "interior"]
+        },
+        "preparationTime": { "type": "string", "maxLength": 30 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "description", "price", "isVeg", "featured", "available", "spiceLevel", "imageKey", "preparationTime", "updatedAt"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Promotional discount code and special dining offer",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[A-Z0-9_-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 220 },
+        "discountPercent": { "type": "number" },
+        "minOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "validUntil": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "title", "description", "discountPercent", "minOrder", "active", "validUntil", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer account profile containing PII isolated to owner and admins",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "phone", "createdAt", "updatedAt"]
+    },
+    "SavedAddress": {
+      "title": "SavedAddress",
+      "description": "Saved customer delivery address stored under a user profile",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "street": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "postalCode": { "type": "string", "minLength": 3, "maxLength": 20 },
+        "instructions": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "label", "street", "city", "postalCode", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer online food order with delivery details and fulfillment status",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 150 },
+        "customerPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "deliveryAddress": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "deliveryNotes": { "type": "string", "maxLength": 250 },
+        "items": { "type": "array", "description": "Bounded array of up to 30 ordered dishes" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "tax": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "total": { "type": "number" },
+        "promoCode": { "type": "string", "maxLength": 24 },
+        "paymentMethod": { "type": "string", "enum": ["Pay on Delivery", "Pay at Counter"] },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Preparing", "Out for Delivery", "Delivered", "Cancelled"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "orderNumber",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "deliveryAddress",
+        "items",
+        "subtotal",
+        "discountAmount",
+        "tax",
+        "deliveryFee",
+        "total",
+        "paymentMethod",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Fine-dining table reservation booking",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "bookingCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "guestName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "guestEmail": { "type": "string", "format": "email", "maxLength": 150 },
+        "guestPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "time": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "guests": { "type": "number" },
+        "seatingArea": { "type": "string", "enum": ["Family Dining Hall", "AC Family Lounge", "Banquet Hall (Events)", "Private Celebration Room"] },
+        "specialRequests": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["Confirmed", "Seated", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "bookingCode",
+        "guestName",
+        "guestEmail",
+        "guestPhone",
+        "date",
+        "time",
+        "guests",
+        "seatingArea",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Public dining review without customer PII",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "authorRole": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "number" },
+        "dishTried": { "type": "string", "maxLength": 100 },
+        "comment": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "rating", "comment", "createdAt"]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Private guest message sent via the contact form",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "subject", "message", "createdAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Trusted administrator directory managed outside client writes",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/menuItems/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Public restaurant menu catalog managed by admins"
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Public promotional offers and discount codes managed by admins"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile documents restricted to owner and admins"
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/SavedAddress" },
+      "description": "Saved delivery addresses owned by a customer"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Online food orders accessible only to the ordering customer and restaurant admins"
+    },
+    "/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/Reservation" },
+      "description": "Table reservations accessible only to the booking customer and restaurant admins"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Public guest reviews without sensitive PII"
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Contact form messages readable only by sender and restaurant admins"
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Admin role directory strictly read-only to self and admins"
+    }
+  }
+}
